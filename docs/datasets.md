@@ -93,3 +93,41 @@ LegitPhish provides additional URL examples intended to improve the diversity an
 Models trained on the improved dataset will be compared with the original classifiers. Performance measurements will include precision, recall, F1 score, average precision, false positive rates, and false negative rates.
 
 Dataset diversity, domain concentration, and source-specific biases will also be evaluated before selecting a deployment model.
+
+## PhreshPhish Dataset
+
+- Source: Hugging Face
+- Repository: phreshphish/phreshphish
+- License: CC BY 4.0
+- Published version: 1.0.1
+- Research paper: arXiv:2507.10854
+- URL: https://huggingface.co/datasets/phreshphish/phreshphish
+
+### Purpose
+
+PhreshPhish is used to investigate and reduce
+structural biases identified in the earlier
+URL training datasets.
+
+Only URL, classification label, and collection
+date fields are retrieved.
+
+### Data Separation
+
+The official training source is divided into
+training, validation, and calibration partitions.
+
+The official testing source remains reserved
+for final evaluation.
+
+Overlapping domains and identical inputs are
+removed to reduce data leakage.
+
+Historical models and dataset partitions are
+preserved for comparative research.
+
+### Security
+
+Suspicious URLs are processed as text only.
+No malicious webpages are intentionally visited.
+Raw datasets and generated models remain local.

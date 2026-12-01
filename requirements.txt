@@ -22,6 +22,7 @@ cyclonedx-python-lib==11.14.0
 defusedxml==0.7.1
 distlib==0.4.4
 dnspython==2.9.2
+duckdb==2.0.1
 fastapi==0.165.0
 filelock==4.3.2
 fonttools==4.69.1

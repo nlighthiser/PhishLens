@@ -248,3 +248,6 @@ async def domain(request: Request):
 
 from backend.scan_gateway import register_scan_route
 register_scan_route(app)
+
+from backend.sender_verify import register_sender_route
+register_sender_route(app)

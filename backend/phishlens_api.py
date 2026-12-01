@@ -1,3 +1,4 @@
+from ai.inference.review_policy import add_review
 import os
 import secrets
 from contextlib import asynccontextmanager
@@ -147,7 +148,7 @@ def analyze(payload: AnalyzeRequest, request: Request):
 
     result["analysis_type"] = payload.kind
 
-    return result
+    return add_review(payload.kind, result)
 
 
 @app.post(

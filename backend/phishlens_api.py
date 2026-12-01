@@ -146,6 +146,11 @@ def analyze(payload: AnalyzeRequest, request: Request):
             detail="Invalid analysis input.",
         )
 
+    # PHISHLENS_SMS_V4
+    if payload.kind == "sms":
+        from ai.inference.sms_v4_runtime import analyze_sms_v4
+        return analyze_sms_v4(payload.content)
+
     result["analysis_type"] = payload.kind
 
     return add_review(payload.kind, result)

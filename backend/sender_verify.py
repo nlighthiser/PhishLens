@@ -8,6 +8,7 @@ import re
 import time
 from fastapi import Request
 from fastapi.responses import JSONResponse
+from backend.company_directory import lookup_company
 
 # Primary public domains only: deliberately not exhaustive lists of outbound mail services.
 COMPANIES = {
@@ -127,21 +128,27 @@ def verify_address(company, sender):
     if not parsed or parsed['address'] != sender or not re.fullmatch(r'[^\s@<>]+@[^\s@<>]+', sender):
         raise ValueError('Enter one complete email address.')
     expected = COMPANIES.get(key, ())
+    directory = lookup_company(company) if not expected else None
+    ambiguous = bool(directory and directory.get('ambiguous'))
+    if directory and not ambiguous:
+        expected = tuple(directory['domains'])
     host = parsed['domain']
     published = sender.lower() in PUBLISHED_ADDRESSES.get(key, set())
     if not expected:
         status = 'inconclusive'
-        reason = 'This company is not in our reference database. No conclusion can be drawn.'
+        reason = ('Multiple companies share this name. Enter a more specific legal name.' if ambiguous else 'This company is not in our reference database. No conclusion can be drawn.')
     elif any(matches(host, d) for d in expected):
         status = 'match'
         reason = 'Address domain matches the company reference. Mailbox existence and message authenticity are not verified.'
+        if directory:
+            reason = 'Address matches a Wikidata website-derived domain. This is not a verified email domain or proof of authenticity.'
     else:
         status = 'mismatch'
-        reason = 'Address is outside the listed company domains. Alternate legitimate sending domains may exist.'
+        reason = 'Address is outside the listed company domain references. Alternate legitimate sending domains may exist.'
     return {'status': status, 'reason': reason, 'company': company.strip(),
             'sender_address': sender, 'sender_domain': host, 'reference_domains': list(expected),
-            'reference_basis': 'Company reference database' if expected else 'Company not listed',
-            'published_address_match': published, 'reference_source': REFERENCE_SOURCES.get(key),
+            'reference_basis': ('Wikidata website reference: '+directory['name'] if directory and not ambiguous else 'Built-in company reference' if expected else 'Ambiguous company name' if ambiguous else 'Company not listed'),
+            'published_address_match': published, 'reference_source': directory['source'] if directory and not ambiguous else REFERENCE_SOURCES.get(key),
             'authentication_verified': False, 'mailbox_verified': False}
 
 def register_sender_route(app):

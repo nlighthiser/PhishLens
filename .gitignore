@@ -76,3 +76,9 @@ captures/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Additional model artifacts
+*.skops
+*.ubj
+ai/models/*
+!ai/models/.gitkeep

@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials.json
+local.properties
+*.jks
+*.keystore
+
+# Datasets
+datasets/raw/*
+datasets/processed/*
+datasets/testing/*
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+!datasets/testing/.gitkeep
+
+# Machine learning models
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.tflite
+*.onnx
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/*
+!logs/.gitkeep
+
+# Backups
+backups/*
+!backups/.gitkeep
+
+# Local configuration
+config/local.*
+config/secrets.*
+
+# Android Studio
+.gradle/
+.idea/
+build/
+captures/
+*.iml
+*.apk
+*.aab
+
+# Editors
+.vscode/
+*.swp
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini

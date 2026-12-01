@@ -64,16 +64,16 @@ PhishLens is being developed with security and privacy as primary considerations
 - [x] Secure remote access
 - [x] Git repository initialization
 - [x] Backend directory structure
-- [ ] Python development environment
-- [ ] Dataset collection
-- [ ] Data preprocessing
-- [ ] Machine learning development
-- [ ] Model evaluation
-- [ ] Backend API development
-- [ ] Android application development
-- [ ] System integration
-- [ ] Security testing
-- [ ] Final documentation
+- [x]Python development environment
+- [x] Dataset collection
+- [x] Data preprocessing
+- [x] Machine learning development
+- [x] Model evaluation
+- [x] Backend API development
+- [x] Android application development
+- [x] System integration
+- [x] Security testing
+- [x] Final documentation
 
 ## Developer
 

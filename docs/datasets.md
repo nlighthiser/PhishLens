@@ -60,3 +60,36 @@ Dataset preprocessing will include:
 Suspicious URLs will be processed as text without visiting the associated websites.
 
 Raw emails, SMS messages, and phishing URLs will not be uploaded to GitHub. Dataset attribution and applicable licensing requirements will be preserved.
+
+## Additional URL Training Dataset
+
+### LegitPhish Dataset — Version 2
+
+- Source: Mendeley Data
+- Authors: Rachana Potpelwar, Uday Kulkarni, and Jaishri Waghmare
+- Reported records: 101,219
+- License: Creative Commons Attribution 4.0 International
+- DOI: 10.17632/hx4m73v2sf.2
+- URL: https://data.mendeley.com/datasets/hx4m73v2sf/2
+
+### Purpose
+
+The original PhiUSIIL dataset contains structural differences between legitimate and phishing URLs that may introduce dataset bias.
+
+LegitPhish provides additional URL examples intended to improve the diversity and generalization of the PhishLens website classifier.
+
+### Data Management
+
+- Original classification labels are converted to the standardized PhishLens format.
+- Duplicate inputs and conflicting classifications are removed.
+- Registered domains are grouped to reduce data leakage.
+- Original validation and testing partitions are protected.
+- Additional validation and testing partitions are created.
+- Original training datasets and baseline models are preserved.
+- Raw and processed datasets remain excluded from version control.
+
+### Evaluation
+
+Models trained on the improved dataset will be compared with the original classifiers. Performance measurements will include precision, recall, F1 score, average precision, false positive rates, and false negative rates.
+
+Dataset diversity, domain concentration, and source-specific biases will also be evaluated before selecting a deployment model.

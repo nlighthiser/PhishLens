@@ -82,3 +82,7 @@ desktop.ini
 *.ubj
 ai/models/*
 !ai/models/.gitkeep
+
+# Generated evaluation reports
+ai/evaluation/reports/*
+!ai/evaluation/reports/.gitkeep

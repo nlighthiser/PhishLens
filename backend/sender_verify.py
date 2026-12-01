@@ -109,6 +109,41 @@ def verify(content, company, sender='', official_domain=''):
             'reply_to_domain': reply['domain'] if reply else None, 'reply_to_differs': reply_differs,
             'reply_to_ambiguous': bool(reply_values and not reply), 'authentication_verified': False}
 
+# Published addresses are examples, not a complete directory of company mailboxes.
+PUBLISHED_ADDRESSES = {
+    'microsoft': {'account-security-noreply@accountprotection.microsoft.com'},
+    'paypal': {'phishing@paypal.com'},
+}
+REFERENCE_SOURCES = {
+    'microsoft': 'https://support.microsoft.com/en-us/accounts-billing/security/what-happens-if-there-s-an-unusual-sign-in-to-your-account',
+    'paypal': 'https://www.paypal.com/us/security/report-suspicious-messages',
+}
+
+def verify_address(company, sender):
+    key = ' '.join(company.lower().split())
+    # Require one bare address, not a display name or pasted message.
+    sender = sender.strip()
+    parsed = parse_address(sender)
+    if not parsed or parsed['address'] != sender or not re.fullmatch(r'[^\s@<>]+@[^\s@<>]+', sender):
+        raise ValueError('Enter one complete email address.')
+    expected = COMPANIES.get(key, ())
+    host = parsed['domain']
+    published = sender.lower() in PUBLISHED_ADDRESSES.get(key, set())
+    if not expected:
+        status = 'inconclusive'
+        reason = 'This company is not in our reference database. No conclusion can be drawn.'
+    elif any(matches(host, d) for d in expected):
+        status = 'match'
+        reason = 'Address domain matches the company reference. Mailbox existence and message authenticity are not verified.'
+    else:
+        status = 'mismatch'
+        reason = 'Address is outside the listed company domains. Alternate legitimate sending domains may exist.'
+    return {'status': status, 'reason': reason, 'company': company.strip(),
+            'sender_address': sender, 'sender_domain': host, 'reference_domains': list(expected),
+            'reference_basis': 'Company reference database' if expected else 'Company not listed',
+            'published_address_match': published, 'reference_source': REFERENCE_SOURCES.get(key),
+            'authentication_verified': False, 'mailbox_verified': False}
+
 def register_sender_route(app):
     def response(code, body):
         return JSONResponse(status_code=code, content=body, headers={'Cache-Control':'no-store'})
@@ -131,8 +166,10 @@ def register_sender_route(app):
             if not isinstance(data, dict):
                 raise ValueError('Invalid request.')
             values = [data.get(k,'') for k in ('content','company','sender','official_domain')]
-            if any(not isinstance(v,str) or len(v)>lim for v,lim in zip(values,(20000,120,320,253))) or not values[0].strip() or not values[1].strip():
-                raise ValueError('Provide email content and a company name within the limits.')
+            if any(not isinstance(v,str) or len(v)>lim for v,lim in zip(values,(20000,120,320,253))) or not values[1].strip():
+                raise ValueError('Provide a company name and sender information within the limits.')
+            if not values[0].strip():
+                return response(200, verify_address(values[1], values[2]))
             return response(200, verify(*values))
         except TimeoutError:
             return response(408, {'detail':'Upload timed out.'})
